@@ -1,4 +1,4 @@
-FROM alpine:3.24.1
+FROM alpine:3.24.2
 
 COPY --chown=100:101 rootfs /
 
@@ -7,7 +7,7 @@ RUN apk add --no-cache clamav rsyslog clamav-libunrar && \
     chown clamav:clamav /clamav /run/clamav && \
     chmod +x /start.sh && \
 # install gettext with envsubst
-    wget https://github.com/a8m/envsubst/releases/download/v1.4.2/envsubst-Linux-x86_64 -O /usr/local/bin/envsubst && \
+    wget https://github.com/a8m/envsubst/releases/download/v1.4.3/envsubst-Linux-x86_64 -O /usr/local/bin/envsubst && \
     chmod +x /usr/local/bin/envsubst && \
     rm -rf /apk /tmp/* /var/cache/apk/*
 
