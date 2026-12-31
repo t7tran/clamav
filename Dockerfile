@@ -1,8 +1,10 @@
-FROM alpine:3.24.2
+FROM alpine:3.25.1
 
 COPY --chown=100:101 rootfs /
 
-RUN apk add --no-cache clamav rsyslog clamav-libunrar && \
+# the base image waits for its next release, so take the fixes Alpine has published since
+RUN apk upgrade --no-cache && \
+    apk add --no-cache clamav rsyslog clamav-libunrar && \
     mkdir /clamav /run/clamav && \
     chown clamav:clamav /clamav /run/clamav && \
     chmod +x /start.sh /usr/local/bin/clamdscan2 && \
