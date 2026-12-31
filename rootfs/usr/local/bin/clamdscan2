@@ -1,3 +1,7 @@
 #!/usr/bin/env sh
 
-clamdscan --config-file=<(envsubst < /etc/clamav/clamdscan.template.conf) "$@"
+# The shell fills in the template's ${VAR:-default}s itself, as a here-document, so the image needs
+# no envsubst binary to keep patched
+clamdscan --config-file=<(eval "cat <<EOF
+$(cat /etc/clamav/clamdscan.template.conf)
+EOF") "$@"
